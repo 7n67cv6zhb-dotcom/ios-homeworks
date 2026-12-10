@@ -3,10 +3,12 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 110;
+	objectVersion = 77;
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0D8A20CDE42BE34D408D84EE /* Pods_Navigation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0F791BF0EB6DF4C0722D5F3A /* Pods_Navigation.framework */; };
+		BC286A2230CAAE4100C9CAAA /* iOSIntPackage in Frameworks */ = {isa = PBXBuildFile; productRef = BC286A2130CAAE4100C9CAAA /* iOSIntPackage */; };
 		BCB656F730C95D2400FBD19C /* StorageService.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BCB656EF30C95D2400FBD19C /* StorageService.framework */; };
 		BCB656F830C95D2400FBD19C /* StorageService.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = BCB656EF30C95D2400FBD19C /* StorageService.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
@@ -24,16 +26,21 @@
 /* Begin PBXCopyFilesBuildPhase section */
 		BCB656F930C95D2400FBD19C /* Embed Frameworks */ = {
 			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
 			dstPath = "";
-			dstSubfolder = Frameworks;
+			dstSubfolderSpec = 0;
 			files = (
 				BCB656F830C95D2400FBD19C /* StorageService.framework in Embed Frameworks */,
 			);
 			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0F791BF0EB6DF4C0722D5F3A /* Pods_Navigation.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_Navigation.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		56152B15552903AFF7EF7608 /* Pods-Navigation.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Navigation.release.xcconfig"; path = "Target Support Files/Pods-Navigation/Pods-Navigation.release.xcconfig"; sourceTree = "<group>"; };
+		B2D293713470E1A550140125 /* Pods-Navigation.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-Navigation.debug.xcconfig"; path = "Target Support Files/Pods-Navigation/Pods-Navigation.debug.xcconfig"; sourceTree = "<group>"; };
 		BCB656EF30C95D2400FBD19C /* StorageService.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = StorageService.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		BCD9BE8C308A5CA100C3F514 /* Navigation.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Navigation.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -67,24 +74,41 @@
 /* Begin PBXFrameworksBuildPhase section */
 		BCB656EC30C95D2400FBD19C /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		BCD9BE89308A5CA100C3F514 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
+				BC286A2230CAAE4100C9CAAA /* iOSIntPackage in Frameworks */,
 				BCB656F730C95D2400FBD19C /* StorageService.framework in Frameworks */,
+				0D8A20CDE42BE34D408D84EE /* Pods_Navigation.framework in Frameworks */,
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		A4DFF9245F6FD78B9261218B /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				B2D293713470E1A550140125 /* Pods-Navigation.debug.xcconfig */,
+				56152B15552903AFF7EF7608 /* Pods-Navigation.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
 		BCD9BE83308A5CA100C3F514 = {
 			isa = PBXGroup;
 			children = (
 				BCD9BE8E308A5CA100C3F514 /* Navigation */,
 				BCB656F030C95D2400FBD19C /* StorageService */,
 				BCD9BE8D308A5CA100C3F514 /* Products */,
+				A4DFF9245F6FD78B9261218B /* Pods */,
+				F3C46C36AF85C66F77D3CB5C /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -97,13 +121,23 @@
 			name = Products;
 			sourceTree = "<group>";
 		};
+		F3C46C36AF85C66F77D3CB5C /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				0F791BF0EB6DF4C0722D5F3A /* Pods_Navigation.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXHeadersBuildPhase section */
 		BCB656EA30C95D2400FBD19C /* Headers */ = {
 			isa = PBXHeadersBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXHeadersBuildPhase section */
 
@@ -119,10 +153,14 @@
 			);
 			buildRules = (
 			);
+			dependencies = (
+			);
 			fileSystemSynchronizedGroups = (
 				BCB656F030C95D2400FBD19C /* StorageService */,
 			);
 			name = StorageService;
+			packageProductDependencies = (
+			);
 			productName = StorageService;
 			productReference = BCB656EF30C95D2400FBD19C /* StorageService.framework */;
 			productType = "com.apple.product-type.framework";
@@ -131,10 +169,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = BCD9BE9F308A5CA200C3F514 /* Build configuration list for PBXNativeTarget "Navigation" */;
 			buildPhases = (
+				8440C394280D9CC670E35643 /* [CP] Check Pods Manifest.lock */,
 				BCD9BE88308A5CA100C3F514 /* Sources */,
 				BCD9BE89308A5CA100C3F514 /* Frameworks */,
 				BCD9BE8A308A5CA100C3F514 /* Resources */,
 				BCB656F930C95D2400FBD19C /* Embed Frameworks */,
+				7E4F760165EFC8DC20E2D7B1 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -145,6 +185,9 @@
 				BCD9BE8E308A5CA100C3F514 /* Navigation */,
 			);
 			name = Navigation;
+			packageProductDependencies = (
+				BC286A2130CAAE4100C9CAAA /* iOSIntPackage */,
+			);
 			productName = Navigation;
 			productReference = BCD9BE8C308A5CA100C3F514 /* Navigation.app */;
 			productType = "com.apple.product-type.application";
@@ -176,6 +219,9 @@
 			);
 			mainGroup = BCD9BE83308A5CA100C3F514;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				BC286A2030CAAD5100C9CAAA /* XCRemoteSwiftPackageReference "iOSIntPackage" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BCD9BE8D308A5CA100C3F514 /* Products */;
 			projectDirPath = "";
@@ -190,26 +236,80 @@
 /* Begin PBXResourcesBuildPhase section */
 		BCB656ED30C95D2400FBD19C /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		BCD9BE8A308A5CA100C3F514 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		7E4F760165EFC8DC20E2D7B1 /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Navigation/Pods-Navigation-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			inputPaths = (
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-Navigation/Pods-Navigation-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Navigation/Pods-Navigation-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		8440C394280D9CC670E35643 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-Navigation-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		BCB656EB30C95D2400FBD19C /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 		BCD9BE88308A5CA100C3F514 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
 			files = (
 			);
+			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
 
@@ -222,7 +322,7 @@
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
-		BCB656FA30C95D2400FBD19C /* Debug configuration for PBXNativeTarget "StorageService" */ = {
+		BCB656FA30C95D2400FBD19C /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
@@ -260,7 +360,7 @@
 			};
 			name = Debug;
 		};
-		BCB656FB30C95D2400FBD19C /* Release configuration for PBXNativeTarget "StorageService" */ = {
+		BCB656FB30C95D2400FBD19C /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUILD_LIBRARY_FOR_DISTRIBUTION = YES;
@@ -298,13 +398,15 @@
 			};
 			name = Release;
 		};
-		BCD9BEA0308A5CA200C3F514 /* Debug configuration for PBXNativeTarget "Navigation" */ = {
+		BCD9BEA0308A5CA200C3F514 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B2D293713470E1A550140125 /* Pods-Navigation.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Navigation/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -328,13 +430,15 @@
 			};
 			name = Debug;
 		};
-		BCD9BEA1308A5CA200C3F514 /* Release configuration for PBXNativeTarget "Navigation" */ = {
+		BCD9BEA1308A5CA200C3F514 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 56152B15552903AFF7EF7608 /* Pods-Navigation.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Navigation/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -358,7 +462,7 @@
 			};
 			name = Release;
 		};
-		BCD9BEA2308A5CA200C3F514 /* Debug configuration for PBXProject "Navigation" */ = {
+		BCD9BEA2308A5CA200C3F514 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -421,7 +525,7 @@
 			};
 			name = Debug;
 		};
-		BCD9BEA3308A5CA200C3F514 /* Release configuration for PBXProject "Navigation" */ = {
+		BCD9BEA3308A5CA200C3F514 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -483,29 +587,50 @@
 		BCB656FC30C95D2400FBD19C /* Build configuration list for PBXNativeTarget "StorageService" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				BCB656FA30C95D2400FBD19C /* Debug configuration for PBXNativeTarget "StorageService" */,
-				BCB656FB30C95D2400FBD19C /* Release configuration for PBXNativeTarget "StorageService" */,
+				BCB656FA30C95D2400FBD19C /* Debug */,
+				BCB656FB30C95D2400FBD19C /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		BCD9BE87308A5CA100C3F514 /* Build configuration list for PBXProject "Navigation" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				BCD9BEA2308A5CA200C3F514 /* Debug configuration for PBXProject "Navigation" */,
-				BCD9BEA3308A5CA200C3F514 /* Release configuration for PBXProject "Navigation" */,
+				BCD9BEA2308A5CA200C3F514 /* Debug */,
+				BCD9BEA3308A5CA200C3F514 /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 		BCD9BE9F308A5CA200C3F514 /* Build configuration list for PBXNativeTarget "Navigation" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				BCD9BEA0308A5CA200C3F514 /* Debug configuration for PBXNativeTarget "Navigation" */,
-				BCD9BEA1308A5CA200C3F514 /* Release configuration for PBXNativeTarget "Navigation" */,
+				BCD9BEA0308A5CA200C3F514 /* Debug */,
+				BCD9BEA1308A5CA200C3F514 /* Release */,
 			);
+			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		BC286A2030CAAD5100C9CAAA /* XCRemoteSwiftPackageReference "iOSIntPackage" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/TrueMax/iOSIntPackage";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 2.2.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		BC286A2130CAAE4100C9CAAA /* iOSIntPackage */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = BC286A2030CAAD5100C9CAAA /* XCRemoteSwiftPackageReference "iOSIntPackage" */;
+			productName = iOSIntPackage;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = BCD9BE84308A5CA100C3F514 /* Project object */;
-	validationLevel = 1;
 }
