@@ -1,4 +1,5 @@
 import UIKit
+import SnapKit
 
 class ProfileHeaderView: UIView {
 
@@ -20,7 +21,6 @@ class ProfileHeaderView: UIView {
         imageView.layer.borderWidth = 3
         imageView.layer.borderColor = UIColor.white.cgColor
         imageView.isUserInteractionEnabled = true
-        imageView.translatesAutoresizingMaskIntoConstraints = false
         return imageView
     }()
 
@@ -29,7 +29,6 @@ class ProfileHeaderView: UIView {
         label.text = "Иван Иванов"
         label.font = .systemFont(ofSize: 18, weight: .bold)
         label.textColor = .black
-        label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
 
@@ -38,22 +37,20 @@ class ProfileHeaderView: UIView {
         label.text = "Жду чего-нибудь..."
         label.font = .systemFont(ofSize: 14, weight: .regular)
         label.textColor = .darkGray
-        label.translatesAutoresizingMaskIntoConstraints = false
         return label
     }()
 
     private let statusTextField: UITextField = {
         let textField = UITextField()
         textField.placeholder = "Введите статус"
-        textField.font = .systemFont(ofSize: 15, weight: .regular)
-        textField.textColor = .black
+        textField.font = .systemFont(ofSize: 15)
         textField.backgroundColor = .white
+        textField.textColor = .black
         textField.layer.cornerRadius = 12
         textField.layer.borderWidth = 1
         textField.layer.borderColor = UIColor.black.cgColor
-        textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 10, height: 40))
+        textField.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 10, height: 0))
         textField.leftViewMode = .always
-        textField.translatesAutoresizingMaskIntoConstraints = false
         return textField
     }()
 
@@ -67,7 +64,6 @@ class ProfileHeaderView: UIView {
         button.layer.shadowRadius = 4
         button.layer.shadowColor = UIColor.black.cgColor
         button.layer.shadowOpacity = 0.7
-        button.translatesAutoresizingMaskIntoConstraints = false
         return button
     }()
 
@@ -92,35 +88,37 @@ class ProfileHeaderView: UIView {
     }
 
     private func setupConstraints() {
-        avatarSmallConstraints = [
-            avatarImageView.topAnchor.constraint(equalTo: topAnchor, constant: 16),
-            avatarImageView.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-            avatarImageView.widthAnchor.constraint(equalToConstant: ProfileHeaderView.avatarSize),
-            avatarImageView.heightAnchor.constraint(equalToConstant: ProfileHeaderView.avatarSize)
-        ]
-        NSLayoutConstraint.activate(avatarSmallConstraints)
+        // Аватар: запоминаем констрейнты, чтобы ProfileViewController мог их отключать
+        var smallConstraints: [Constraint] = []
+        avatarImageView.snp.makeConstraints { make in
+            smallConstraints.append(make.top.leading.equalToSuperview().offset(16).constraint)
+            smallConstraints.append(make.size.equalTo(ProfileHeaderView.avatarSize).constraint)
+        }
+        avatarSmallConstraints = smallConstraints.flatMap { $0.layoutConstraints }
 
-        // Остальные элементы привязаны к самой шапке, а не к аватару,
-        // чтобы не уезжать вслед за ним во время анимации
-        NSLayoutConstraint.activate([
-            fullNameLabel.topAnchor.constraint(equalTo: topAnchor, constant: 27),
-            fullNameLabel.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 132),
-            fullNameLabel.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
+        fullNameLabel.snp.makeConstraints { make in
+            make.top.equalToSuperview().offset(27)
+            make.leading.equalToSuperview().offset(132)
+            make.trailing.equalToSuperview().offset(-16)
+        }
 
-            statusLabel.leadingAnchor.constraint(equalTo: fullNameLabel.leadingAnchor),
-            statusLabel.trailingAnchor.constraint(equalTo: fullNameLabel.trailingAnchor),
-            statusLabel.bottomAnchor.constraint(equalTo: statusTextField.topAnchor, constant: -8),
+        statusLabel.snp.makeConstraints { make in
+            make.leading.trailing.equalTo(fullNameLabel)
+            make.bottom.equalTo(statusTextField.snp.top).offset(-8)
+        }
 
-            statusTextField.leadingAnchor.constraint(equalTo: fullNameLabel.leadingAnchor),
-            statusTextField.trailingAnchor.constraint(equalTo: fullNameLabel.trailingAnchor),
-            statusTextField.topAnchor.constraint(equalTo: topAnchor, constant: 76),
-            statusTextField.heightAnchor.constraint(equalToConstant: 40),
+        statusTextField.snp.makeConstraints { make in
+            make.leading.trailing.equalTo(fullNameLabel)
+            make.top.equalToSuperview().offset(76)
+            make.height.equalTo(40)
+        }
 
-            setStatusButton.topAnchor.constraint(equalTo: topAnchor, constant: 132),
-            setStatusButton.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 16),
-            setStatusButton.trailingAnchor.constraint(equalTo: trailingAnchor, constant: -16),
-            setStatusButton.heightAnchor.constraint(equalToConstant: 50)
-        ])
+        setStatusButton.snp.makeConstraints { make in
+            make.top.equalToSuperview().offset(132)
+            make.leading.equalToSuperview().offset(16)
+            make.trailing.equalToSuperview().offset(-16)
+            make.height.equalTo(50)
+        }
     }
 
     @objc private func statusTextChanged(_ textField: UITextField) {
