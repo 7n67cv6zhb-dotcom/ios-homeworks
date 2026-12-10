@@ -40,7 +40,11 @@ class ProfileViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         title = "Профиль"
-        view.backgroundColor = .systemBackground
+        #if DEBUG
+        view.backgroundColor = .systemRed
+        #else
+        view.backgroundColor = .systemGreen
+        #endif
 
         // Что добавлено позже, то лежит выше
         view.addSubview(newButton)
