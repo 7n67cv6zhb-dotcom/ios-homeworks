@@ -8,6 +8,16 @@ class ProfileViewController: UIViewController {
         return headerView
     }()
 
+    private let tableView: UITableView = {
+        let tableView = UITableView(frame: .zero, style: .plain)
+        tableView.backgroundColor = .systemGray6
+        tableView.rowHeight = UITableView.automaticDimension
+        tableView.estimatedRowHeight = 500
+        tableView.translatesAutoresizingMaskIntoConstraints = false
+        tableView.register(PostTableViewCell.self, forCellReuseIdentifier: PostTableViewCell.reuseIdentifier)
+        return tableView
+    }()
+
     private let newButton: UIButton = {
         let button = UIButton(type: .system)
         button.setTitle("Новая кнопка", for: .normal)
@@ -47,6 +57,7 @@ class ProfileViewController: UIViewController {
         #endif
 
         // Что добавлено позже, то лежит выше
+        view.addSubview(tableView)
         view.addSubview(newButton)
         view.addSubview(profileHeaderView)
         view.addSubview(closeButton)
@@ -60,6 +71,8 @@ class ProfileViewController: UIViewController {
 
         closeButton.addTarget(self, action: #selector(closeButtonTapped), for: .touchUpInside)
 
+        tableView.dataSource = self
+
         setupConstraints()
     }
 
@@ -72,6 +85,11 @@ class ProfileViewController: UIViewController {
             profileHeaderView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             profileHeaderView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
             profileHeaderView.heightAnchor.constraint(equalToConstant: 220),
+
+            tableView.topAnchor.constraint(equalTo: profileHeaderView.bottomAnchor),
+            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            tableView.bottomAnchor.constraint(equalTo: newButton.topAnchor),
 
             newButton.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             newButton.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -132,5 +150,25 @@ class ProfileViewController: UIViewController {
                 self.isAvatarExpanded = false
             }
         }
+    }
+}
+
+// MARK: - UITableViewDataSource
+
+extension ProfileViewController: UITableViewDataSource {
+
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        profilePosts.count
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        guard let cell = tableView.dequeueReusableCell(
+            withIdentifier: PostTableViewCell.reuseIdentifier,
+            for: indexPath
+        ) as? PostTableViewCell else {
+            return UITableViewCell()
+        }
+        cell.configure(with: profilePosts[indexPath.row])
+        return cell
     }
 }
