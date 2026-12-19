@@ -2,6 +2,9 @@ import UIKit
 
 class LogInViewController: UIViewController {
 
+    // Делегат, который проверяет логин и пароль. Его задаёт SceneDelegate
+    var loginDelegate: LoginViewControllerDelegate?
+
     private let scrollView: UIScrollView = {
         let scrollView = UIScrollView()
         scrollView.translatesAutoresizingMaskIntoConstraints = false
@@ -142,8 +145,27 @@ class LogInViewController: UIViewController {
     }
 
     @objc private func logInButtonTapped() {
-        let profileViewController = ProfileViewController()
-        navigationController?.pushViewController(profileViewController, animated: true)
+        let login = emailTextField.text ?? ""
+        let password = passwordTextField.text ?? ""
+
+        guard let loginDelegate else { return }
+
+        if loginDelegate.check(login: login, password: password) {
+            let profileViewController = ProfileViewController()
+            navigationController?.pushViewController(profileViewController, animated: true)
+        } else {
+            showWrongCredentialsAlert()
+        }
+    }
+
+    private func showWrongCredentialsAlert() {
+        let alert = UIAlertController(
+            title: "Ошибка",
+            message: "Неверный логин или пароль",
+            preferredStyle: .alert
+        )
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
     }
 
     private static func makeTextField(placeholder: String, isSecure: Bool) -> UITextField {
